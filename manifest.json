@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/car-energy-monitor/",
   "name": "CAR ENERGY MONITOR",
   "short_name": "CAR MONITOR",
   "description": "Monitoring instalacji samochodowej 12 V przez Bluetooth LE",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/car-energy-monitor/",
+  "scope": "/car-energy-monitor/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b1220",

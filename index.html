@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="CAR ENERGY MONITOR - monitoring instalacji samochodowej 12 V">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>CAR ENERGY MONITOR</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div><div class="eyebrow">VEHICLE ELECTRICAL SYSTEM</div><h1>CAR ENERGY MONITOR</h1><p>Monitoring instalacji 12 V</p></div><span id="modeBadge" class="badge demo">DEMO</span></header>
+<section class="hero"><div class="metric-label">NAPIĘCIE AKUMULATORA</div><div class="main-value"><span id="voltage">12.65</span><small> V</small></div><div id="status">Symulacja danych</div></section>
+<section class="metrics">
+<article class="card"><div class="metric-label">PRĄD</div><div class="metric-value"><span id="current">-2.4</span> A</div><div id="direction" class="hint">Rozładowanie</div></article>
+<article class="card"><div class="metric-label">MOC</div><div class="metric-value"><span id="power">30.4</span> W</div><div class="hint">Wartość chwilowa</div></article>
+<article class="card"><div class="metric-label">ŁADUNEK</div><div class="metric-value"><span id="ampHours">0.000</span> Ah</div><div class="hint">Bilans netto</div></article>
+<article class="card"><div class="metric-label">ENERGIA</div><div class="metric-value"><span id="wattHours">0.00</span> Wh</div><div class="hint">Bilans netto</div></article></section>
+<section class="panel"><div class="section-heading"><div><h2>WYKRES NA ŻYWO</h2><p>Prąd i napięcie</p></div><span id="connectionState">Niepołączono</span></div><div class="legend"><span>● Prąd</span><span>● Napięcie</span></div><canvas id="liveChart"></canvas><p class="hint">Próbki: <span id="sampleCount">0</span></p></section>
+<section class="panel"><h2>POŁĄCZENIE ESP32</h2><p>Bluetooth Low Energy</p><div class="actions"><button id="connectButton" class="primary">POŁĄCZ ESP32</button><button id="disconnectButton" class="secondary" disabled>ROZŁĄCZ</button></div><p id="bleMessage" class="hint">Tryb DEMO. BLE wymaga obsługiwanej przeglądarki i HTTPS.</p><div class="actions"><button id="demoButton" class="secondary">TRYB DEMO</button><button id="resetEnergy" class="secondary">ZERUJ BILANS</button></div></section>
+<section class="panel"><div class="section-heading"><div><h2>ROZRUCH SILNIKA</h2><p>Automatyczne wykrywanie według progu prądu</p></div><span id="starterState">GOTOWY</span></div><div class="starter-stats"><div><span>MAKS. PRĄD</span><strong id="peakCurrent">— A</strong></div><div><span>MIN. NAPIĘCIE</span><strong id="minVoltage">— V</strong></div><div><span>CZAS</span><strong id="crankTime">— s</strong></div></div><button id="simulateStart" class="primary">SYMULUJ ROZRUCH</button><p id="starterMessage" class="hint">Przycisk służy do testu. W trybie BLE rozruch wykrywany jest automatycznie.</p></section>
+<section class="panel"><h2>PORÓWNANIE ROZRUCHÓW</h2><label for="compareA">Pierwszy rozruch</label><select id="compareA"></select><label for="compareB">Drugi rozruch</label><select id="compareB"></select><button id="compareButton" class="primary" disabled>PORÓWNAJ</button><canvas id="compareChart"></canvas><p id="compareInfo" class="hint">Zapisz co najmniej dwa rozruchy.</p></section>
+<section class="panel"><div class="section-heading"><h2>ARCHIWUM ROZRUCHÓW</h2><span id="historyCount">0 zapisów</span></div><div id="historyList" class="history-list"></div><button id="exportHistory" class="secondary">EKSPORT CSV</button></section>
+<section class="panel"><h2>ALARMY I TEMPERATURY</h2><div class="settings-grid"><label>Niskie napięcie (V)<input id="lowVoltageLimit" type="number" step=".1" value="11.8"></label><label>Próg rozruchu (A)<input id="crankThreshold" type="number" step="10" value="150"></label></div><div class="temp-grid"><div class="mini-card">Akumulator<strong id="batteryTemp">— °C</strong></div><div class="mini-card">Silnik<strong id="engineTemp">— °C</strong></div></div><p id="alarmMessage" class="hint">Brak alarmów.</p></section>
+<footer>CAR ENERGY MONITOR · ESP32 BLE · PROTOTYP</footer></div>
+<script src="./app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(err => console.error("Service Worker:", err));
+  });
+}
+</script>
+</body>
+</html>
